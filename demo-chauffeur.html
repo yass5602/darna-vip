@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Darna VIP — Démo Chauffeur</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body style="margin:0;background:#0B2535;">
+  <div id="root"></div>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="client-screens.jsx"></script>
+  <script type="text/babel" src="driver-merchant-screens.jsx"></script>
+  <script type="text/babel" src="interactive-shell.jsx"></script>
+
+  <script type="text/babel">
+    const driverFlow = {
+      initial: 'driverHome',
+      order: ['driverHome','missionActive','delayModal','onBoard','missionEnd'],
+      screens: {
+        driverHome: {
+          label: 'Missions du jour',
+          render: () => <PhoneFrame><D01_DriverHome/></PhoneFrame>,
+          zones: {
+            // "Démarrer la course" inside the highlighted mission card
+            start: { rect: { left: 38, top: 405, right: 38, height: 60 }, target: 'missionActive' },
+            tab0: 'driverHome', tab1: 'driverHome', tab2: 'driverHome', tab3: 'driverHome',
+          },
+        },
+        missionActive: {
+          label: 'Mission en route',
+          render: () => <PhoneFrame><D02_MissionActive/></PhoneFrame>,
+          zones: {
+            back: 'driverHome',
+            phone: { rect: { right: 0, top: 50, width: 80, height: 60 }, target: 'driverHome' },
+            // Bottom action grid below the driver card — appears just after the map.
+            // grid mt 14 below driver card; each button is full-padding column.
+            delay:   { rect: { left: 18,  top: 526, width: 178, height: 70 }, target: 'delayModal' },
+            onboard: { rect: { left: 196, top: 526, right: 18,  height: 70 }, target: 'onBoard' },
+          },
+        },
+        delayModal: {
+          label: 'Signaler un retard',
+          render: () => <PhoneFrame><D03_DelayModal/></PhoneFrame>,
+          zones: {
+            // Modal bottom-row buttons (cancel + confirm)
+            cancel:  { rect: { left: 22, top: 758, width: 116, height: 50 }, target: 'missionActive' },
+            confirm: { rect: { left: 142, top: 758, right: 22, height: 50 }, target: 'missionActive' },
+            // Option cards in the grid (4 options +5/+10/+15/+20)
+            opt5:    { rect: { left: 22,  top: 442, width: 168, height: 84 }, target: 'missionActive' },
+            opt10:   { rect: { left: 200, top: 442, right: 22,  height: 84 }, target: 'missionActive' },
+            opt15:   { rect: { left: 22,  top: 536, width: 168, height: 84 }, target: 'missionActive' },
+            opt20:   { rect: { left: 200, top: 536, right: 22,  height: 84 }, target: 'missionActive' },
+          },
+        },
+        onBoard: {
+          label: 'Client à bord',
+          render: () => <PhoneFrame><D04_OnBoard/></PhoneFrame>,
+          zones: {
+            back: 'missionActive',
+            phone: { rect: { right: 0, top: 50, width: 80, height: 60 }, target: 'missionActive' },
+            // "Marquer l'arrivée" CTA — appears after flex spacer, mb 20
+            primary: { rect: { left: 18, top: 780, right: 18, height: 44 }, target: 'missionEnd' },
+          },
+        },
+        missionEnd: {
+          label: 'Mission terminée',
+          render: () => <PhoneFrame><D05_MissionEnd/></PhoneFrame>,
+          zones: {
+            // Two buttons at the bottom: Pause + Retour
+            pause: { rect: { left: 22,  top: 770, width: 168, height: 46 }, target: 'driverHome' },
+            ret:   { rect: { left: 200, top: 770, right: 22,  height: 46 }, target: 'driverHome' },
+          },
+        },
+      },
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo role="Chauffeur" flow={driverFlow}/>);
+  </script>
+</body>
+</html>

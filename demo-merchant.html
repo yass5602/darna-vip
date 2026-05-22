@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Darna VIP — Démo Établissement</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body style="margin:0;background:#0B2535;">
+  <div id="root"></div>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="client-screens.jsx"></script>
+  <script type="text/babel" src="driver-merchant-screens.jsx"></script>
+  <script type="text/babel" src="interactive-shell.jsx"></script>
+
+  <script type="text/babel">
+    const merchantFlow = {
+      initial: 'merchantHome',
+      order: ['merchantHome','tablesPlan','orders','orderReady','alerts'],
+      screens: {
+        merchantHome: {
+          label: 'Vue du soir',
+          render: () => <PhoneFrame><M01_MerchantHome/></PhoneFrame>,
+          zones: {
+            // Notification bell top-right (merchant header)
+            bell: { rect: { right: 0, top: 50, width: 60, height: 60 }, target: 'alerts' },
+            // First booking row (Lina Saadi) — opens tables plan as context
+            b1:   { rect: { left: 22, top: 308, right: 22, height: 60 }, target: 'tablesPlan' },
+            // Highlighted booking (Yacine Khaldi - en route)
+            b2:   { rect: { left: 22, top: 446, right: 22, height: 64 }, target: 'tablesPlan' },
+            tab0: 'merchantHome', tab1: 'tablesPlan', tab2: 'orders', tab3: 'alerts',
+          },
+        },
+        tablesPlan: {
+          label: 'Plan des tables',
+          render: () => <PhoneFrame><M02_TablesPlan/></PhoneFrame>,
+          zones: {
+            back: 'merchantHome',
+            plus: { rect: { right: 0, top: 50, width: 60, height: 60 }, target: 'merchantHome' },
+            // The highlighted T7 detail card at the bottom — primary action
+            primary: { rect: { left: 22, top: 700, right: 22, height: 44 }, target: 'orders' },
+            tab0: 'merchantHome', tab1: 'tablesPlan', tab2: 'orders', tab3: 'alerts',
+          },
+        },
+        orders: {
+          label: 'Commandes en cours',
+          render: () => <PhoneFrame><M03_Orders/></PhoneFrame>,
+          zones: {
+            back: 'merchantHome',
+            filter: { rect: { right: 0, top: 50, width: 60, height: 60 }, target: 'alerts' },
+            // « Marquer prête » on first card (T9 Famille Hadj)
+            ready: { rect: { left: 195, top: 310, right: 22, height: 38 }, target: 'orderReady' },
+            // Tap first card → opens details (same target visually)
+            card1: { rect: { left: 22, top: 168, width: 168, height: 200 }, target: 'orderReady' },
+            tab0: 'merchantHome', tab1: 'tablesPlan', tab2: 'orders', tab3: 'alerts',
+          },
+        },
+        orderReady: {
+          label: 'Commande prête à servir',
+          render: () => <PhoneFrame><M04_OrderReady/></PhoneFrame>,
+          zones: {
+            cancel:   { rect: { left: 22,  top: 758, width: 116, height: 50 }, target: 'orders' },
+            continue: { rect: { left: 142, top: 758, right: 22,  height: 50 }, target: 'orders' },
+          },
+        },
+        alerts: {
+          label: 'Alertes du soir',
+          render: () => <PhoneFrame><M05_MerchantAlerts/></PhoneFrame>,
+          zones: {
+            back: 'merchantHome',
+            filter: { rect: { right: 0, top: 50, width: 60, height: 60 }, target: 'merchantHome' },
+            // First alert action buttons (Pousser à T7 / Reprogrammer)
+            a1Act1: { rect: { left: 62,  top: 218, width: 150, height: 32 }, target: 'orders' },
+            a1Act2: { rect: { left: 218, top: 218, right: 22,  height: 32 }, target: 'tablesPlan' },
+            tab0: 'merchantHome', tab1: 'tablesPlan', tab2: 'orders', tab3: 'alerts',
+          },
+        },
+      },
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo role="Établissement" flow={merchantFlow}/>);
+  </script>
+</body>
+</html>

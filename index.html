@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Darna VIP — Maquette</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    body {
+      min-height: 100vh;
+      background: #0B2535;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(201,168,76,0.045) 0, rgba(201,168,76,0.045) 1px, transparent 1px, transparent 30px),
+        repeating-linear-gradient(-45deg, rgba(201,168,76,0.045) 0, rgba(201,168,76,0.045) 1px, transparent 1px, transparent 30px);
+      background-size: 42px 42px;
+      color: #E8C97A;
+      font-family: 'Raleway', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(201,168,76,0.10) 0%, transparent 45%),
+        radial-gradient(circle at 84% 78%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    }
+    .wrap { position: relative; max-width: 1340px; margin: 0 auto; padding: 60px 48px 80px; }
+    .hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding-bottom: 56px; border-bottom: 1px solid rgba(201,168,76,0.18); }
+    .hero-l { flex: 1; max-width: 720px; }
+    .brand { display: flex; align-items: center; gap: 18px; }
+    .brand-ar { font-family: 'Playfair Display', serif; font-size: 36px; color: #C9A84C; letter-spacing: 5px; font-weight: 700; }
+    .brand-fr { font-size: 11px; letter-spacing: 4px; color: rgba(232,201,122,0.55); font-weight: 700; text-transform: uppercase; margin-top: 5px; }
+    .tag { display: inline-block; padding: 6px 14px; border: 1px solid rgba(201,168,76,0.4); border-radius: 30px; font-size: 10px; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; color: #C9A84C; margin-top: 26px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 66px; font-weight: 700; line-height: 1.05; color: #E8C97A; margin-top: 18px; letter-spacing: -0.5px; }
+    h1 em { font-style: normal; color: #C9A84C; }
+    .lead { font-size: 15px; color: rgba(232,201,122,0.6); line-height: 1.7; max-width: 580px; margin-top: 22px; }
+    .meta { display: flex; gap: 28px; margin-top: 30px; flex-wrap: wrap; font-size: 11px; letter-spacing: 1.5px; color: rgba(232,201,122,0.5); text-transform: uppercase; }
+    .meta-item { display: flex; align-items: center; gap: 8px; }
+    .meta-item svg { color: #C9A84C; }
+    .hero-r { width: 280px; flex-shrink: 0; padding-top: 6px; }
+    .hero-r .label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(232,201,122,0.55); font-weight: 700; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; margin-top: 18px; }
+    .stat-n { font-family: 'Playfair Display', serif; font-size: 34px; color: #C9A84C; font-weight: 700; }
+    .stat-l { font-size: 10px; letter-spacing: 2px; color: rgba(232,201,122,0.6); text-transform: uppercase; font-weight: 600; margin-top: 4px; }
+
+    .sec { display: flex; align-items: center; gap: 16px; margin: 60px 0 28px; }
+    .sec-text { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 6px; color: #C9A84C; text-transform: uppercase; font-weight: 600; }
+    .sec-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,168,76,0.45), transparent); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .hero { flex-direction: column; } h1 { font-size: 44px; } }
+
+    .card {
+      position: relative; display: block; text-decoration: none; color: inherit;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.20);
+      border-radius: 16px; padding: 28px 26px 26px; min-height: 320px;
+      transition: border-color .3s, transform .3s, background .3s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { border-color: rgba(201,168,76,0.6); transform: translateY(-4px); background: rgba(255,255,255,0.06); }
+    .card-num { font-family: 'Playfair Display', serif; font-size: 14px; letter-spacing: 4px; color: rgba(201,168,76,0.4); font-weight: 600; }
+    .card-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(201,168,76,0.10); border: 1px solid rgba(201,168,76,0.4); display: flex; align-items: center; justify-content: center; margin-top: 20px; color: #C9A84C; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 26px; color: #E8C97A; margin-top: 22px; font-weight: 600; letter-spacing: 0.2px; }
+    .card-sub { font-size: 12px; letter-spacing: 2.5px; color: #C9A84C; text-transform: uppercase; margin-top: 8px; font-weight: 700; }
+    .card-desc { font-size: 13px; line-height: 1.6; color: rgba(232,201,122,0.6); margin-top: 16px; flex: 1; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; margin-top: 22px; border-top: 1px solid rgba(201,168,76,0.15); }
+    .card-meta-l { font-size: 10px; letter-spacing: 2px; color: rgba(232,201,122,0.55); text-transform: uppercase; font-weight: 600; }
+    .card-arr { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 2.5px; color: #C9A84C; text-transform: uppercase; font-weight: 700; }
+
+    .canvas-card { grid-column: span 3; min-height: 180px; flex-direction: row; align-items: center; gap: 32px; padding: 24px 32px; }
+    @media (max-width: 980px) { .canvas-card { grid-column: 1; flex-direction: column; min-height: auto; text-align: left; align-items: stretch; } }
+    .canvas-card .card-icon { margin-top: 0; flex-shrink: 0; }
+    .canvas-card-body { flex: 1; }
+    .canvas-card .card-meta { border: none; padding: 0; margin: 0; flex-direction: column; align-items: flex-end; gap: 8px; }
+    @media (max-width: 980px) { .canvas-card .card-meta { align-items: flex-start; } }
+
+    .footer { margin-top: 70px; padding-top: 30px; border-top: 1px solid rgba(201,168,76,0.12); display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 2px; color: rgba(232,201,122,0.35); text-transform: uppercase; flex-wrap: wrap; gap: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-l">
+        <div class="brand">
+          <div class="medal" style="width:62px;height:62px;background:#163344;border:1.5px solid rgba(201,168,76,0.42);box-shadow:0 0 24px rgba(201,168,76,0.18);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.4">
+              <path d="M6 4h6a8 8 0 0 1 0 16H6z" stroke-linecap="round"/>
+              <path d="M9 8h3a4 4 0 0 1 0 8H9z" stroke-linecap="round" opacity="0.55"/>
+              <circle cx="12" cy="12" r="11" opacity="0.25" stroke-dasharray="1.5 2.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-ar">DARNA</div>
+            <div class="brand-fr">VIP · RESERVATION · ALGER</div>
+          </div>
+        </div>
+        <span class="tag">Maquette v1 · Mai 2026</span>
+        <h1>La table.<br/>Le chauffeur.<br/><em>L'hospitalité.</em></h1>
+        <p class="lead">Application mobile premium de réservation de table avec chauffeur VIP inclus — Restaurant Darna et Café Darna. Quatre rôles, une seule expérience.</p>
+        <div class="meta">
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3a14 14 0 0 1 0 18 M12 3a14 14 0 0 0 0 18"/></svg>
+            FR · العربية · EN
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="3"/></svg>
+            Espèces sur place · DZD
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 14l2-6h10l2 6m-14 0v4h2v-2h10v2h2v-4m-14 0h14"/></svg>
+            Chauffeur inclus
+          </span>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="label">Contenu de la maquette</div>
+        <div class="stat-grid">
+          <div><div class="stat-n">12</div><div class="stat-l">Écrans client</div></div>
+          <div><div class="stat-n">5</div><div class="stat-l">Écrans chauffeur</div></div>
+          <div><div class="stat-n">5</div><div class="stat-l">Écrans merchant</div></div>
+          <div><div class="stat-n">3</div><div class="stat-l">Vues admin web</div></div>
+          <div><div class="stat-n">3</div><div class="stat-l">Directions visuelles</div></div>
+          <div><div class="stat-n">4</div><div class="stat-l">Rôles couverts</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec">
+      <span class="sec-text">Démos interactives</span>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="demo-client.html">
+        <div class="card-num">01</div>
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </div>
+        <div class="card-title">Mode Client</div>
+        <div class="card-sub">12 écrans · iOS</div>
+        <p class="card-desc">Parcours complet de réservation : splash, onboarding, connexion, choix d'établissement, sélection table et horaire, récapitulatif espèces, suivi du chauffeur en temps réel, avis post-soirée, profil & historique.</p>
+        <div class="card-meta">
+          <span class="card-meta-l">Démarre · Splash</span>
+          <span class="card-arr">Ouvrir →</span>
+        </div>
+      </a>
+
+      <a class="card" href="demo-chauffeur.html">
+        <div class="card-num">02</div>
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M12 15v6 M9.3 13.2L4 18 M14.7 13.2L20 18"/></svg>
+        </div>
+        <div class="card-title">Mode Chauffeur</div>
+        <div class="card-sub">5 écrans · iOS</div>
+        <p class="card-desc">Flux d'une mission VIP de bout en bout : missions du jour, démarrage de la course, navigation, signalement de retard (+5/+10/+15/+20 min), prise en charge client, arrivée à destination et fin de mission.</p>
+        <div class="card-meta">
+          <span class="card-meta-l">Démarre · Missions</span>
+          <span class="card-arr">Ouvrir →</span>
+        </div>
+      </a>
+
+      <a class="card" href="demo-merchant.html">
+        <div class="card-num">03</div>
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a3 3 0 0 0 3 3v8 M14 3v6a2 2 0 0 1-2 2 M16 3v18"/></svg>
+        </div>
+        <div class="card-title">Mode Établissement</div>
+        <div class="card-sub">5 écrans · iOS</div>
+        <p class="card-desc">Opérations d'une soirée au Restaurant Darna : vue du soir, plan des tables avec 3 états, suivi des commandes en cuisine, bouton « commande prête » avec confirmation, alertes & incidents du service.</p>
+        <div class="card-meta">
+          <span class="card-meta-l">Démarre · Vue du soir</span>
+          <span class="card-arr">Ouvrir →</span>
+        </div>
+      </a>
+
+      <a class="card canvas-card" href="maquette-canvas.html">
+        <div class="card-icon" style="width:64px;height:64px;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 7h4M3 7v4M21 7h-4M21 7v4M3 17h4M3 17v-4M21 17h-4M21 17v-4M9 8h6v8H9z"/></svg>
+        </div>
+        <div class="canvas-card-body">
+          <div class="card-title">Canvas global · vue d'ensemble</div>
+          <div class="card-sub">25 écrans + admin web</div>
+          <p class="card-desc">Toutes les maquettes côte à côte sur un canvas zoomable : cover, 3 directions visuelles (Royale, Émeraude, Ivoire), parcours client complet, modes chauffeur et établissement, et les 3 vues du tableau de bord administrateur.</p>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-l">Pour la revue design</span>
+          <span class="card-arr">Ouvrir le canvas →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Darna VIP · Maquette interactive v1 · Mai 2026</span>
+      <span>Direction visuelle · Royale (navy + or)</span>
+    </div>
+  </div>
+</body>
+</html>
